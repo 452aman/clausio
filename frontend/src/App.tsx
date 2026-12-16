@@ -6,6 +6,7 @@ import Chat from './pages/Chat'
 import Compare from './pages/Compare'
 import DocumentDetail from './pages/DocumentDetail'
 import Documents from './pages/Documents'
+import Home from './pages/Home'
 import Evaluation from './pages/Evaluation'
 import Landing from './pages/Landing'
 
@@ -22,7 +23,8 @@ export default function App() {
       <Route path="/login" element={<Auth mode="login" />} />
       <Route path="/register" element={<Auth mode="register" />} />
       <Route element={<Protected />}>
-        <Route index element={<Documents />} />
+        <Route index element={<Home />} />
+        <Route path="contracts" element={<Documents />} />
         <Route path="documents/:id" element={<DocumentDetail />} />
         <Route path="chat" element={<Chat />} />
         <Route path="compare" element={<Compare />} />

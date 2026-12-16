@@ -2,6 +2,8 @@
 
 **Live demo:** https://legal-doc-intelligence-pi.vercel.app (one click, no sign-up) · Understand any contract before you sign it.
 
+The app opens on a **Home** with an ask box, the clauses most worth reviewing across all contracts, and your recent questions. **Contracts** is the library (upload, risk badges), **Ask** gives cited answers, **Compare** puts two contracts side by side.
+
 A RAG platform for contracts. Upload PDFs/DOCX, then ask questions in plain English and get answers that cite the exact clauses they came from. Includes a clause-risk screen, a knowledge graph that re-weights retrieval, and a built-in benchmark that measures what each retrieval stage actually contributes.
 
 **Stack:** FastAPI · LangChain (Groq) · FAISS · BM25 · cross-encoder reranker · NetworkX · SQLAlchemy · JWT · SSE streaming · React 19 · TypeScript · TanStack Query · Tailwind · Recharts · Docker · GitHub Actions

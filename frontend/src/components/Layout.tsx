@@ -1,4 +1,4 @@
-import { FileText, GitCompare, LogOut, MessageSquare } from 'lucide-react'
+import { FileText, GitCompare, Home, LogOut, MessageSquare } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth'
 import Logo from './Logo'
@@ -14,7 +14,8 @@ export default function Layout() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <Link to="/" aria-label="Clausio home" className="flex items-center gap-2.5"><Logo className="h-9 w-9" /><span className="font-display text-2xl text-ink">Clausio</span></Link>
           <nav className="flex gap-2">
-            <NavLink to="/" end className={cls}><FileText size={15} />Documents</NavLink>
+            <NavLink to="/" end className={cls}><Home size={15} />Home</NavLink>
+            <NavLink to="/contracts" className={cls}><FileText size={15} />Contracts</NavLink>
             <NavLink to="/chat" className={cls}><MessageSquare size={15} />Ask</NavLink>
             <NavLink to="/compare" className={cls}><GitCompare size={15} />Compare</NavLink>
           </nav>

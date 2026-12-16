@@ -72,9 +72,12 @@ export default function Chat() {
     } catch (e) { patch((m) => ({ ...m, streaming: false, error: (e as Error).message })) }
     setBusy(false); qc.invalidateQueries({ queryKey: ['convs'] })
   }
-  useEffect(() => {  // a question typed on the landing page is asked as soon as the workspace opens
-    const q = (location.state as { q?: string } | null)?.q
-    if (q && !handoff.current) { handoff.current = true; window.history.replaceState({}, ''); void ask(q) }
+  useEffect(() => {  // a question typed on the landing page or Home is asked right away; a recent question reopens its conversation
+    const st = location.state as { q?: string; conv?: number } | null
+    if (st && !handoff.current) {
+      handoff.current = true; window.history.replaceState({}, '')
+      if (st.q) void ask(st.q); else if (st.conv) void open(st.conv)
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const rate = async (m: ChatMessage, rating: 1 | -1) => {
