@@ -23,6 +23,12 @@ CONDENSE = (
     "(resolve pronouns like 'it', 'that clause', 'they'). Output only the rewritten query."
 )
 _CITE = re.compile(r"[\[【](\d+)[\]】]")  # not (n): legal text is full of "five (5) years"
+_CITE_RAW = re.compile(r"[\[【](\d+)(?:†[^\]】]*)?[\]】]")  # some models write 【1†L4-L5】
+
+
+def normalize_citations(answer: str) -> str:
+    """Rewrite model-specific citation markers (【1†L4-L5】) to the plain [1] the UI turns into chips."""
+    return _CITE_RAW.sub(lambda m: f"[{m.group(1)}]", answer)
 
 
 def build_context(res: SearchResult) -> str:
@@ -93,6 +99,7 @@ async def answer_stream(llm: LLM, question: str, history: list[dict], doc_ids: l
     except Exception as e:
         yield {"type": "error", "message": f"The language model failed: {str(e)[:160]}"}
         return
+    answer = normalize_citations(answer)
     cited = valid_citations(answer, len(res.hits))
     corpus_tokens = sum(est_tokens(h.text) for h in index.chunks.values() if doc_ids is None or h.doc_id in doc_ids)
     metrics.inc("llm_prompt_tokens_total", prompt_tokens)

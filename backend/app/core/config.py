@@ -7,7 +7,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./legal.db"
-    groq_api_key: str | None = None
+    groq_api_key: str | None = None        # when llm_base_url is set this is the GATEWAY key
+    llm_base_url: str | None = None        # e.g. http://localhost:8010 to route through the LLM gateway
     llm_model: str = "openai/gpt-oss-120b"
     llm_timeout_s: int = 60
     embedding_backend: str = "fastembed"   # "fastembed" (bge-small) | "hash" (offline/tests)

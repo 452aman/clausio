@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { port: 5200, proxy: { '/api': 'http://localhost:8002' } },
+  server: { port: 5200, proxy: { '/api': { target: process.env.API_TARGET ?? 'http://localhost:8002', changeOrigin: true, secure: true } } },
 })
