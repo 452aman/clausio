@@ -18,7 +18,7 @@ export default function Evaluation() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h1 className="text-2xl font-semibold">Retrieval evaluation</h1>
+        <div><h1 className="text-4xl">Retrieval evaluation</h1>
           <p className="max-w-2xl text-sm text-slate-500">Runs every retrieval strategy over a fixed question set against the loaded sample contracts. A chunk counts as a hit when it contains the gold answer text. Measured, not assumed.</p></div>
         <button className="btn-gold" onClick={() => run.mutate()} disabled={run.isPending}><Play size={14} />{run.isPending ? 'Running…' : 'Run benchmark'}</button>
       </div>
@@ -30,9 +30,9 @@ export default function Evaluation() {
       {run.isError && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{errMsg(run.error)}</p>}
       {d && (<>
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="card p-5"><div className="label">Questions</div><div className="text-3xl font-semibold">{d.questions}</div></div>
-          <div className="card p-5"><div className="label">Context tokens saved vs. full corpus</div><div className="text-3xl font-semibold">{Math.round(d.token_reduction_vs_full_corpus * 100)}%</div><div className="text-xs text-slate-500">top-{d.k} clauses vs. all {d.corpus_tokens.toLocaleString()} tokens</div></div>
-          <div className="card p-5"><div className="label">Best MRR</div><div className="text-3xl font-semibold">{Math.max(...Object.values(d.modes).map((m) => m.mrr)).toFixed(2)}</div></div>
+          <div className="card p-5"><div className="label">Questions</div><div className="text-4xl">{d.questions}</div></div>
+          <div className="card p-5"><div className="label">Context tokens saved vs. full corpus</div><div className="text-4xl">{Math.round(d.token_reduction_vs_full_corpus * 100)}%</div><div className="text-xs text-slate-500">top-{d.k} clauses vs. all {d.corpus_tokens.toLocaleString()} tokens</div></div>
+          <div className="card p-5"><div className="label">Best MRR</div><div className="text-4xl">{Math.max(...Object.values(d.modes).map((m) => m.mrr)).toFixed(2)}</div></div>
         </div>
         <div className="card p-5"><ResponsiveContainer width="100%" height={300}>
           <BarChart data={rows}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" /><XAxis dataKey="mode" fontSize={12} /><YAxis domain={[0, 1]} fontSize={12} /><Tooltip /><Legend />

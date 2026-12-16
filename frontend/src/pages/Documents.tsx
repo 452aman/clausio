@@ -30,7 +30,7 @@ export default function Documents() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><p className="eyebrow">Workspace</p><h1 className="mt-1 text-2xl font-bold">Your contracts</h1><p className="mt-1 text-sm text-slate-500">Upload agreements. Each one is split by clause and screened for risk so you can ask questions about it.</p></div>
+        <div><p className="eyebrow">Workspace</p><h1 className="mt-1 text-5xl">Your contracts</h1><p className="mt-1 text-sm text-slate-500">Upload agreements. Each one is split by clause and screened for risk so you can ask questions about it.</p></div>
         <button className="btn-gold" onClick={() => samples.mutate()} disabled={samples.isPending}>Load sample contracts</button>
       </div>
       <div onDragOver={(e) => { e.preventDefault(); setDrag(true) }} onDragLeave={() => setDrag(false)} onDrop={drop} onClick={() => input.current?.click()}

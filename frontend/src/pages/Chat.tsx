@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { AlertTriangle, Gauge, Plus, Send, Sparkles, ThumbsDown, ThumbsUp, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { api, authFetch, readSSE } from '../api'
 import type { AnswerMeta, ChatMessage, Citation, Conversation, Doc } from '../types'
 
@@ -41,6 +42,8 @@ export default function Chat() {
   const [busy, setBusy] = useState(false)
   const [active, setActive] = useState<Citation | null>(null)
   const bottom = useRef<HTMLDivElement>(null)
+  const handoff = useRef(false)
+  const location = useLocation()
   const { data: docs = [] } = useQuery({ queryKey: ['docs'], queryFn: async () => (await api.get<Doc[]>('/documents')).data })
   const { data: convs = [] } = useQuery({ queryKey: ['convs'], queryFn: async () => (await api.get<Conversation[]>('/conversations')).data })
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth' }) }, [msgs])
@@ -69,6 +72,11 @@ export default function Chat() {
     } catch (e) { patch((m) => ({ ...m, streaming: false, error: (e as Error).message })) }
     setBusy(false); qc.invalidateQueries({ queryKey: ['convs'] })
   }
+  useEffect(() => {  // a question typed on the landing page is asked as soon as the workspace opens
+    const q = (location.state as { q?: string } | null)?.q
+    if (q && !handoff.current) { handoff.current = true; window.history.replaceState({}, ''); void ask(q) }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const rate = async (m: ChatMessage, rating: 1 | -1) => {
     if (!m.id) return
     if (m.rating === rating) return
@@ -96,7 +104,7 @@ export default function Chat() {
               <p className="text-sm text-slate-500">Answers cite the exact clauses they come from.</p>
               <div className="grid gap-2 pt-2">{SUGGESTIONS.map((s) => <button key={s} onClick={() => ask(s)} className="rounded-lg border border-slate-200 px-3 py-2 text-left text-sm hover:bg-slate-50">{s}</button>)}</div></div>)}
           {msgs.map((m, i) => m.role === 'user'
-            ? <div key={i} className="ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-navy-900 px-4 py-2.5 text-sm text-white">{m.content}</div>
+            ? <div key={i} className="ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-ink px-4 py-2.5 text-sm text-white">{m.content}</div>
             : <div key={i} className="max-w-[92%] text-sm">
                 {m.content || m.streaming ? <Answer m={m} onCite={(n) => showCite(m, n)} /> : null}
                 {m.error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-rose-700">{m.error}</p>}

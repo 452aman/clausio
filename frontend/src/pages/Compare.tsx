@@ -68,7 +68,7 @@ export default function Compare() {
 
   return (
     <div className="space-y-6">
-      <div><h1 className="text-2xl font-semibold">Compare contracts</h1><p className="text-sm text-slate-500">Pick two contracts and a topic. You get the matching clauses side by side and a cited summary of the differences.</p></div>
+      <div><h1 className="text-4xl">Compare contracts</h1><p className="text-sm text-slate-500">Pick two contracts and a topic. You get the matching clauses side by side and a cited summary of the differences.</p></div>
       <div className="card grid gap-3 p-4 md:grid-cols-[1fr_1fr_1.4fr_auto]">
         <div><label className="label">Contract A</label><select className="input" value={a} onChange={(e) => pick(e.target.value, setA)}><option value="">Select…</option>{ready.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>
         <div><label className="label">Contract B</label><select className="input" value={b} onChange={(e) => pick(e.target.value, setB)}><option value="">Select…</option>{ready.filter((d) => d.id !== a).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>

@@ -15,7 +15,7 @@ export default function DocumentDetail() {
   return (
     <div className="space-y-6">
       <Link to="/" className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900"><ArrowLeft size={14} />All documents</Link>
-      <div><h1 className="text-2xl font-semibold">{d.name}</h1><p className="text-sm text-slate-500">{d.chunk_count} clauses · {d.entity_count} entities · ~{d.est_tokens.toLocaleString()} tokens</p></div>
+      <div><h1 className="text-4xl">{d.name}</h1><p className="text-sm text-slate-500">{d.chunk_count} clauses · {d.entity_count} entities · ~{d.est_tokens.toLocaleString()} tokens</p></div>
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <section className="card space-y-4 p-5"><h2 className="font-semibold">Key facts</h2>
