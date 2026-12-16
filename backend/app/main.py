@@ -33,7 +33,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Legal Document Intelligence API", version="3.0.0", lifespan=lifespan)
+app = FastAPI(title="Clausio API", version="3.0.0", lifespan=lifespan)
 app.state.limiter = auth.limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Request-ID"])

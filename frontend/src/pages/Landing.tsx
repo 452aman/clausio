@@ -47,7 +47,7 @@ export default function Landing() {
     <div>
       <header className="fixed inset-x-0 top-0 z-30 border-b border-white/50 bg-white/40 px-5 py-3 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link to="/welcome" className="flex items-center gap-2"><Logo className="h-8 w-8" /></Link>
+          <Link to="/welcome" className="flex items-center gap-2.5"><Logo className="h-8 w-8" /><span className="font-display text-2xl text-ink">Clausio</span></Link>
           <nav className="hidden gap-2 sm:flex">
             <a href="#how" className="btn-ghost !rounded-xl !py-2">How it works</a>
             <a href="#features" className="btn-ghost !rounded-xl !py-2">Features</a>

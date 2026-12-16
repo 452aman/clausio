@@ -1,6 +1,8 @@
-# Legal Document Intelligence
+# Clausio
 
-A RAG platform for contracts. Upload PDFs/DOCX, then ask questions in plain English and get answers that cite the exact clauses they came from. Includes a clause-risk screen, a knowledge-graph explorer, and a built-in benchmark that measures what each retrieval stage actually contributes.
+**Live demo:** https://legal-doc-intelligence-pi.vercel.app (one click, no sign-up) · Understand any contract before you sign it.
+
+A RAG platform for contracts. Upload PDFs/DOCX, then ask questions in plain English and get answers that cite the exact clauses they came from. Includes a clause-risk screen, a knowledge graph that re-weights retrieval, and a built-in benchmark that measures what each retrieval stage actually contributes.
 
 **Stack:** FastAPI · LangChain (Groq) · FAISS · BM25 · cross-encoder reranker · NetworkX · SQLAlchemy · JWT · SSE streaming · React 19 · TypeScript · TanStack Query · Tailwind · Recharts · Docker · GitHub Actions
 
