@@ -19,6 +19,12 @@ const TABS = {
       [FileSearch, 'Who owes what', 'List the obligations each party has under the NDA.'], [ScrollText, 'Plain English', 'Explain the governing law and dispute clause simply.']] },
 } as const
 
+const SHOTS = [
+  { key: 'Ask', src: '/shots/ask.webp', alt: 'Clausio answering a question about an NDA, with the source clauses next to it', caption: 'Ask in plain English. The answer cites the clause it came from, and the clause is right beside it.' },
+  { key: 'Review', src: '/shots/review.webp', alt: 'Clausio contract view with key facts and clause risk flags', caption: 'Every contract is screened on upload: parties, dates, amounts, and the terms that may favour the other side.' },
+  { key: 'Compare', src: '/shots/compare.webp', alt: 'Clausio comparing the termination terms of two contracts', caption: 'Pick two contracts and a topic. See the differences in one summary, with the matching clauses.' },
+] as const
+
 const features = [
   { icon: FileSearch, title: 'Answers that cite', text: 'Every answer links to the exact clause it came from, so you can verify in one click.' },
   { icon: ScanSearch, title: 'Risk screening', text: 'Caps on liability, one-sided price changes and sole remedies are flagged the moment you upload.' },
@@ -32,6 +38,7 @@ export default function Landing() {
   const [tab, setTab] = useState<keyof typeof TABS>('Ask')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
+  const [shot, setShot] = useState(0)
   const [error, setError] = useState('')
   const [asked, setAsked] = useState('')  // the question to open in Ask once the demo session exists
   if (user) return asked ? <Navigate to="/chat" replace state={{ q: asked }} /> : <Navigate to="/" replace />
@@ -82,8 +89,25 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* the real product, in action */}
+      <section className="relative bg-cream px-5 pb-8 pt-24">
+        <div className="mx-auto max-w-5xl text-center">
+          <p className="eyebrow">See it in action</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl">The real app, not a mockup.</h2>
+          <div className="mt-8 inline-flex rounded-2xl border border-stone-200 bg-white/70 p-1">
+            {SHOTS.map((t, i) => <button key={t.key} onClick={() => setShot(i)} className={`rounded-xl px-5 py-1.5 text-sm transition ${shot === i ? 'bg-ink text-white' : 'text-stone-500 hover:text-ink'}`}>{t.key}</button>)}
+          </div>
+          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl bg-white text-left shadow-[0_30px_60px_-28px_rgba(23,18,14,.45)] ring-1 ring-stone-900/10">
+            <div className="flex gap-1.5 border-b border-stone-200 bg-stone-100 px-4 py-2.5"><i className="h-2.5 w-2.5 rounded-full bg-stone-300" /><i className="h-2.5 w-2.5 rounded-full bg-stone-300" /><i className="h-2.5 w-2.5 rounded-full bg-stone-300" /></div>
+            <img key={SHOTS[shot].src} src={SHOTS[shot].src} alt={SHOTS[shot].alt} className="aspect-[16/10] w-full object-cover object-top" />
+          </div>
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-stone-500">{SHOTS[shot].caption}</p>
+          <button className="btn mt-6" onClick={() => go()} disabled={busy}>Try it yourself</button>
+        </div>
+      </section>
+
       {/* how it works: warm cards with small product mocks */}
-      <section id="how" className="relative bg-cream px-5 py-24">
+      <section id="how" className="relative bg-cream px-5 py-20">
         <div className="mx-auto max-w-5xl text-center">
           <p className="eyebrow">How it works</p>
           <h2 className="mt-3 text-4xl sm:text-5xl">From a stack of PDFs to one clear answer.</h2>

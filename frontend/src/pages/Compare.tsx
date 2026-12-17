@@ -7,18 +7,32 @@ import type { Citation, Doc } from '../types'
 const TOPICS = ['Termination and notice', 'Limitation of liability', 'Governing law and disputes', 'Payment and fees', 'Confidentiality', 'Intellectual property']
 interface Side { doc_id: number; name: string; clauses: Citation[] }
 
-// Turn [A1] / [B2] markers into chips and **bold** into <strong>.
+// Inline: turn [A1] / [B2] markers into chips and **bold** into <strong>.
+function Inline({ text }: { text: string }) {
+  return <>{text.split(/(\[[AB]\d\]|\*\*[^*]+\*\*)/g).map((p, i) => {
+    const c = p.match(/^\[([AB])(\d)\]$/)
+    if (c) return <span key={i} className={`mx-0.5 rounded px-1.5 text-xs font-semibold ${c[1] === 'A' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}`}>{c[1]}{c[2]}</span>
+    const b = p.match(/^\*\*(.+)\*\*$/)
+    return b ? <strong key={i}>{b[1]}</strong> : <span key={i}>{p}</span>
+  })}</>
+}
+
+// The model answers in light markdown (headings, dashes, bullets): render those instead of showing the symbols.
 function Summary({ text, streaming }: { text: string; streaming: boolean }) {
-  const parts = text.split(/(\[[AB]\d\]|\*\*[^*]+\*\*)/g)
+  const lines = text.split('\n')
   return (
-    <div className="whitespace-pre-wrap leading-relaxed text-slate-800">
-      {parts.map((p, i) => {
-        const c = p.match(/^\[([AB])(\d)\]$/)
-        if (c) return <span key={i} className={`mx-0.5 rounded px-1.5 text-xs font-semibold ${c[1] === 'A' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}`}>{c[1]}{c[2]}</span>
-        const b = p.match(/^\*\*(.+)\*\*$/)
-        return b ? <strong key={i}>{b[1]}</strong> : <span key={i}>{p}</span>
+    <div className="space-y-1.5 leading-relaxed text-slate-800">
+      {lines.map((raw, i) => {
+        const line = raw.trimEnd()
+        if (!line.trim()) return null
+        if (/^\s*-{3,}\s*$/.test(line)) return <hr key={i} className="my-3 border-slate-200" />
+        const h = line.match(/^\s*#{1,6}\s+(.*)$/)
+        if (h) return <h3 key={i} className="pt-2 text-xl"><Inline text={h[1]} /></h3>
+        const b = line.match(/^(\s*)[-*]\s+(.*)$/)
+        if (b) return <div key={i} className="flex gap-2" style={{ paddingLeft: Math.min(b[1].length, 6) * 6 }}><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" /><span><Inline text={b[2]} /></span></div>
+        return <p key={i}><Inline text={line} /></p>
       })}
-      {streaming && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-indigo-600 align-middle" />}
+      {streaming && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-ink align-middle" />}
     </div>
   )
 }

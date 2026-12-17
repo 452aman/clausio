@@ -19,8 +19,9 @@ export default function Layout() {
             <NavLink to="/chat" className={cls}><MessageSquare size={15} />Ask</NavLink>
             <NavLink to="/compare" className={cls}><GitCompare size={15} />Compare</NavLink>
           </nav>
-          <div className="glass flex items-center gap-1 rounded-xl py-1 pl-4 pr-1 text-sm text-ink"><span className="hidden sm:inline">{user?.name}</span>
-            <button onClick={logout} className="rounded-lg p-2 hover:bg-white/80" aria-label="Log out"><LogOut size={16} /></button></div>
+          <div className="flex items-center gap-2">
+            <span className="glass hidden items-center gap-2 rounded-xl py-1 pl-1.5 pr-3 text-sm text-ink sm:flex"><span className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-xs text-white">{(user?.name ?? '?').slice(0, 1).toUpperCase()}</span>{user?.name?.toLowerCase() === 'demo' ? 'Demo workspace' : user?.name}</span>
+            <button onClick={logout} className="btn-ghost !rounded-xl !py-2"><LogOut size={15} />Sign out</button></div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 pb-16 pt-28"><Outlet /></main>

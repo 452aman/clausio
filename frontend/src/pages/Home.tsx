@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><p className="eyebrow">Workspace</p><h1 className="mt-1 text-5xl">{greeting()}{user ? `, ${user.name.split(' ')[0]}` : ''}</h1>
+        <div><p className="eyebrow">Workspace</p><h1 className="mt-1 text-5xl">{greeting()}{user && user.name.toLowerCase() !== 'demo' ? `, ${user.name.split(' ')[0]}` : ''}</h1>
           <p className="mt-1 text-sm text-slate-500">{!docs ? 'Opening your workspace…' : ready.length === 0 ? 'Add a contract to get started' : `${ready.length} contract${ready.length > 1 ? 's' : ''} · ${toCheck} clause${toCheck === 1 ? '' : 's'} worth a look`}</p></div>
         <Link to="/contracts" className="btn"><Plus size={16} />Add a contract</Link>
       </div>

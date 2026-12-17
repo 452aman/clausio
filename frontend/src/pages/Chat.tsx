@@ -23,12 +23,12 @@ function Answer({ m, onCite }: { m: ChatMessage; onCite: (n: number) => void }) 
   )
 }
 
-const Meta = ({ m }: { m: AnswerMeta }) => (
+const Meta = ({ m, hasCite }: { m: AnswerMeta; hasCite: boolean }) => (
   <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-500">
     <span className="flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5"><Zap size={11} />{(m.latency_ms / 1000).toFixed(1)}s total · {m.retrieval_ms}ms retrieval</span>
     <span className="flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5"><Gauge size={11} />{m.prompt_tokens} / {m.corpus_tokens} tokens{m.token_reduction != null && ` (${Math.round(m.token_reduction * 100)}% saved)`}</span>
     {m.entities && m.entities.length > 0 && <span className="rounded bg-blue-50 px-2 py-0.5 text-blue-700">graph: {m.entities.join(', ')}</span>}
-    {m.uncited && <span className="rounded bg-indigo-50 px-2 py-0.5 text-amber-700">no citations in answer: verify</span>}
+    {m.uncited && !hasCite && <span className="rounded bg-indigo-50 px-2 py-0.5 text-amber-700">no citations in answer: verify</span>}
   </div>
 )
 
@@ -111,7 +111,7 @@ export default function Chat() {
             : <div key={i} className="max-w-[92%] text-sm">
                 {m.content || m.streaming ? <Answer m={m} onCite={(n) => showCite(m, n)} /> : null}
                 {m.error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-rose-700">{m.error}</p>}
-                {m.meta && !m.streaming && <Meta m={m.meta} />}
+                {m.meta && !m.streaming && <Meta m={m.meta} hasCite={/[[【]\d+/.test(m.content)} />}
                 {m.id && !m.streaming && (
                   <div className="mt-2 flex items-center gap-1 text-xs text-slate-500">Was this helpful?
                     <button onClick={() => rate(m, 1)} className={`rounded p-1.5 hover:bg-slate-100 ${m.rating === 1 ? 'text-emerald-600' : ''}`} aria-label="Helpful"><ThumbsUp size={14} /></button>
