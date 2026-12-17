@@ -7,11 +7,11 @@ import type { Citation, Doc } from '../types'
 const TOPICS = ['Termination and notice', 'Limitation of liability', 'Governing law and disputes', 'Payment and fees', 'Confidentiality', 'Intellectual property']
 interface Side { doc_id: number; name: string; clauses: Citation[] }
 
-// Inline: turn [A1] / [B2] markers into chips and **bold** into <strong>.
+// Inline: turn [A1] / [A1, B2] citation markers into chips and **bold** into <strong>.
+const chipCls = (side: string) => `mx-0.5 rounded px-1.5 text-xs font-semibold ${side === 'A' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}`
 function Inline({ text }: { text: string }) {
-  return <>{text.split(/(\[[AB]\d\]|\*\*[^*]+\*\*)/g).map((p, i) => {
-    const c = p.match(/^\[([AB])(\d)\]$/)
-    if (c) return <span key={i} className={`mx-0.5 rounded px-1.5 text-xs font-semibold ${c[1] === 'A' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}`}>{c[1]}{c[2]}</span>
+  return <>{text.split(/(\[\s*[AB]\d+(?:\s*,\s*[AB]\d+)*\s*\]|\*\*[^*]+\*\*)/g).map((p, i) => {
+    if (/^\[\s*[AB]\d/.test(p)) return <span key={i}>{[...p.matchAll(/([AB])(\d+)/g)].map((m, j) => <span key={j} className={chipCls(m[1])}>{m[1]}{m[2]}</span>)}</span>
     const b = p.match(/^\*\*(.+)\*\*$/)
     return b ? <strong key={i}>{b[1]}</strong> : <span key={i}>{p}</span>
   })}</>
